@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'model/user.dart';
-import 'db/user_database_helper.dart';
-import 'copoment/custom_textfield.dart';
-import 'copoment/custom_buttom_widget.dart';
+import '../model/user.dart';
+import '../db/user_database_helper.dart';
+import '../copoment/custom_textfield.dart';
+import '../copoment/custom_buttom_widget.dart';
 import 'package:image_picker/image_picker.dart';
-import 'utils/form_validators.dart';
+import '../utils/form_validators.dart';
 
 class ProfileScreen extends StatefulWidget {
   final User user;
@@ -86,10 +86,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             title: Text('Xác nhận xóa'),
             content: Text('Bạn có chắc chắn muốn xóa tài khoản này không?'),
             actions: [
+              // Nut: Huy xoa tai khoan
               TextButton(
                 onPressed: () => Navigator.pop(context),
                 child: Text('Hủy'),
               ),
+              // Nut: Xac nhan xoa tai khoan
               TextButton(
                 onPressed: () async {
                   await UserDatabaseHelper().deleteUser(widget.user.id!);
@@ -111,8 +113,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        // Thanh phan: Tieu de man hinh ho so
         title: Text('Hồ sơ cá nhân'),
         actions: [
+          // Nut: Dang xuat
           IconButton(
             icon: Icon(Icons.logout),
             onPressed: () => Navigator.pushReplacementNamed(context, '/'),
@@ -122,7 +126,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // Banner dùng Image.network
+            // Thanh phan: Banner ho so
             Image.network(
               'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?auto=format&fit=crop&w=800&q=80',
               height: 150,
@@ -142,6 +146,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
             ),
             SizedBox(height: 20),
+            // Thanh phan: Anh dai dien
             Center(
               child: Stack(
                 children: [
@@ -169,6 +174,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: IconButton(
+                        // Nut: Chon anh dai dien moi
                         icon: Icon(Icons.camera_alt, color: Colors.indigo),
                         onPressed: _pickImage,
                       ),
@@ -178,6 +184,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             SizedBox(height: 20),
+            // Thanh phan: Email nguoi dung
             Text(
               widget.user.email,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -188,6 +195,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 key: _formKey,
                 child: Column(
                   children: [
+                    // Thanh phan: Ho va ten
                     CustomInputField(
                       controller: _nameController,
                       hintText: 'Họ và tên',
@@ -195,6 +203,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       validator: FormValidators.fullName,
                     ),
                     SizedBox(height: 15),
+                    // Thanh phan: So dien thoai
                     CustomInputField(
                       controller: _phoneController,
                       hintText: 'Số điện thoại',
@@ -202,6 +211,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       validator: FormValidators.phone,
                     ),
                     SizedBox(height: 15),
+                    // Thanh phan: Ngay sinh
                     TextFormField(
                       controller: _dateController,
                       validator: FormValidators.dateOfBirth,
@@ -221,6 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                     SizedBox(height: 15),
+                    // Thanh phan: Gioi tinh
                     DropdownButtonFormField<String>(
                       initialValue: _selectedGender,
                       items:
@@ -251,6 +262,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                     SizedBox(height: 30),
+                    // Nut: Cap nhat ho so
                     SizedBox(
                       width: double.infinity,
                       child: CustomElevatedButton(
@@ -261,6 +273,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                     SizedBox(height: 15),
+                    // Nut: Xoa tai khoan
                     SizedBox(
                       width: double.infinity,
                       child: CustomElevatedButton(

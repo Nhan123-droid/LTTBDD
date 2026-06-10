@@ -1,12 +1,12 @@
-import 'package:final_exam_flutter/forgot_password.dart';
-import 'package:final_exam_flutter/registor_account.dart';
+import 'package:final_exam_flutter/views/forgot_password.dart';
+import 'package:final_exam_flutter/views/registor_account.dart';
 import 'package:flutter/material.dart';
 
 import 'copoment/custom_buttom_widget.dart';
 import 'copoment/custom_header_widget.dart';
 import 'copoment/custom_textfield.dart';
 import 'db/user_database_helper.dart';
-import 'profile_screen.dart';
+import 'views/profile_screen.dart';
 import 'utils/form_validators.dart';
 
 void main() {
@@ -41,6 +41,7 @@ class HomeScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: <Widget>[
+                // Thanh phan: Header man hinh dang nhap
                 CustomHeaderWidget(
                   imagePath: 'asset/img.png',
                   logoPath: 'asset/img.png',
@@ -48,8 +49,10 @@ class HomeScreen extends StatelessWidget {
                   subtitle: 'Đăng nhập vào tài khoản của bạn',
                 ),
                 SizedBox(height: 36),
+                // Thanh phan: Form dang nhap
                 LoginFormWidget(),
                 SizedBox(height: 20),
+                // Thanh phan: Cac nut quen mat khau va dang ky
                 ActionButtonsWidget(),
               ],
             ),
@@ -107,6 +110,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
       key: _formKey,
       child: Column(
         children: <Widget>[
+          // Thanh phan: Email dang nhap
           SizedBox(
             width: 340,
             child: CustomInputField(
@@ -118,6 +122,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             ),
           ),
           const SizedBox(height: 16),
+          // Thanh phan: Password dang nhap
           SizedBox(
             width: 340,
             child: CustomInputField(
@@ -130,6 +135,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
             ),
           ),
           const SizedBox(height: 24),
+          // Nut: Dang nhap
           SizedBox(
             width: 340,
             child: CustomElevatedButton(
@@ -152,6 +158,7 @@ class ActionButtonsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        // Nut: Quen mat khau
         SizedBox(
           width: 170,
           child: TextButton.icon(
@@ -165,10 +172,13 @@ class ActionButtonsWidget extends StatelessWidget {
             ),
           ),
         ),
+        // Thanh phan: Duong ke phan cach Hoac
         const DividerWithText(text: 'Hoặc'),
         const SizedBox(height: 20),
+        // Thanh phan: Goi y chua co tai khoan
         const Text('Chưa có tài khoản'),
         const SizedBox(height: 10),
+        // Nut: Chuyen sang man hinh dang ky
         SizedBox(
           width: 220,
           child: ElevatedButton.icon(

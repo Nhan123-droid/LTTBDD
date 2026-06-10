@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'db/user_database_helper.dart';
-import 'copoment/custom_textfield.dart';
-import 'copoment/custom_buttom_widget.dart';
-import 'utils/form_validators.dart';
+import '../db/user_database_helper.dart';
+import '../copoment/custom_textfield.dart';
+import '../copoment/custom_buttom_widget.dart';
+import '../utils/form_validators.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
@@ -47,6 +47,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Thanh phan: Tieu de man hinh dat lai mat khau
       appBar: AppBar(title: Text('Đặt lại mật khẩu')),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -55,6 +56,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              // Thanh phan: Mat khau moi
               CustomInputField(
                 controller: _passwordController,
                 hintText: 'Mật khẩu mới',
@@ -63,6 +65,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 validator: FormValidators.password,
               ),
               SizedBox(height: 20),
+              // Thanh phan: Xac nhan mat khau moi
               CustomInputField(
                 controller: _confirmPasswordController,
                 hintText: 'Xác nhận mật khẩu',
@@ -75,6 +78,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     ),
               ),
               SizedBox(height: 30),
+              // Nut: Cap nhat mat khau
               SizedBox(
                 width: double.infinity,
                 child: CustomElevatedButton(

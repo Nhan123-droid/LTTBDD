@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 
-import 'copoment/custom_header_widget.dart';
-import 'copoment/custom_textfield.dart';
+import '../copoment/custom_header_widget.dart';
+import '../copoment/custom_textfield.dart';
 import 'package:intl/intl.dart';
 
-import 'main.dart';
-import 'db/user_database_helper.dart';
-import 'model/user.dart';
-import 'utils/form_validators.dart';
+import '../main.dart';
+import '../db/user_database_helper.dart';
+import '../model/user.dart';
+import '../utils/form_validators.dart';
 
 class RegistorScreen extends StatelessWidget {
   const RegistorScreen({super.key});
@@ -23,6 +23,7 @@ class RegistorScreen extends StatelessWidget {
         padding: EdgeInsets.all(16),
         child: ListView(
           children: [
+            // Thanh phan: Header man hinh dang ky
             CustomHeaderWidget(
               imagePath: 'asset/img.png',
               logoPath: 'asset/img.png',
@@ -30,10 +31,13 @@ class RegistorScreen extends StatelessWidget {
               subtitle: 'Gia nhập cộng đồng UTC2 hôm nay',
             ),
             SizedBox(height: 5),
+            // Thanh phan: Form dang ky tai khoan
             RegistorForm(),
             SizedBox(height: 30),
+            // Thanh phan: Duong ke phan cach Hoac
             DividerWithText(text: 'Hoặc'),
             SizedBox(height: 20),
+            // Nut: Quay lai man hinh dang nhap
             ElevatedButton.icon(
               onPressed: () {
                 Navigator.pop(context);
@@ -282,6 +286,7 @@ class _RegistorFormState extends State<RegistorForm> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
+            // Thanh phan: Anh dai dien
             Center(
               child: Stack(
                 children: [
@@ -309,6 +314,7 @@ class _RegistorFormState extends State<RegistorForm> {
                         shape: BoxShape.circle,
                       ),
                       child: IconButton(
+                        // Nut: Chon anh dai dien
                         icon: Icon(Icons.camera_alt, color: Colors.indigo),
                         onPressed: _pickImage,
                       ),
@@ -317,6 +323,7 @@ class _RegistorFormState extends State<RegistorForm> {
                 ],
               ),
             ),
+            // Thanh phan: Ho va ten
             CustomInputField(
               controller: _nameController,
               hintText: 'Họ và tên',
@@ -324,13 +331,14 @@ class _RegistorFormState extends State<RegistorForm> {
               endIcon: null,
               validator: FormValidators.fullName,
             ),
-            // Email
+            // Thanh phan: Email
             CustomInputField(
               controller: _emailController,
               hintText: 'Email',
               prefixIcon: Icons.email,
               validator: FormValidators.email,
             ),
+            // Thanh phan: So dien thoai
             CustomInputField(
               controller: _phoneController,
               hintText: 'Số điện thoại',
@@ -338,7 +346,7 @@ class _RegistorFormState extends State<RegistorForm> {
               validator: FormValidators.phone,
             ),
 
-            // Ngày sinh
+            // Thanh phan: Ngay sinh
             TextFormField(
               controller: _datetimeController,
               obscureText: false,
@@ -349,6 +357,7 @@ class _RegistorFormState extends State<RegistorForm> {
                 fillColor: Colors.white,
                 prefixIcon: Icon(Icons.calendar_today),
                 suffixIcon: IconButton(
+                  // Nut: Mo lich chon ngay sinh
                   icon: Icon(Icons.calendar_today),
                   onPressed:
                       () => _selectDate(
@@ -380,7 +389,7 @@ class _RegistorFormState extends State<RegistorForm> {
                 ),
               ],
             ),
-            // Giới tính
+            // Thanh phan: Gioi tinh
             RadioButtonFormField(
               label: 'Giới tính:',
               options: _genders,
@@ -398,6 +407,7 @@ class _RegistorFormState extends State<RegistorForm> {
               },
             ),
 
+            // Thanh phan: Mat khau
             CustomInputField(
               controller: _passwordController,
               hintText: 'Mật khẩu',
@@ -406,6 +416,7 @@ class _RegistorFormState extends State<RegistorForm> {
               onChanged: _checkPasswordStrength,
             ),
 
+            // Thanh phan: Do manh mat khau
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
 
@@ -424,6 +435,7 @@ class _RegistorFormState extends State<RegistorForm> {
               ],
             ),
 
+            // Thanh phan: Xac nhan mat khau
             CustomInputField(
               controller: _confirmPasswordController,
               hintText: 'Mật khẩu xác nhận ',
@@ -435,6 +447,7 @@ class _RegistorFormState extends State<RegistorForm> {
                   ),
             ),
 
+            // Thanh phan: Dong y dieu khoan
             SizedBox(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -470,6 +483,7 @@ class _RegistorFormState extends State<RegistorForm> {
                 ],
               ),
             ),
+            // Nut: Dang ky tai khoan
             SizedBox(
               width: 370,
               child: CustomElevatedButton(

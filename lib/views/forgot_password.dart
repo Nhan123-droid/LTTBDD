@@ -2,10 +2,10 @@ import 'package:final_exam_flutter/copoment/custom_header_widget.dart';
 import 'package:final_exam_flutter/copoment/custom_textfield.dart';
 import 'package:flutter/material.dart';
 
-import 'db/user_database_helper.dart';
+import '../db/user_database_helper.dart';
 import 'otp_verification_screen.dart';
-import 'service/smtp_service.dart';
-import 'utils/form_validators.dart';
+import '../service/smtp_service.dart';
+import '../utils/form_validators.dart';
 
 class ForgotPassword extends StatelessWidget {
   const ForgotPassword({super.key});
@@ -19,6 +19,7 @@ class ForgotPassword extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
+                // Thanh phan: Header man hinh quen mat khau
                 CustomHeaderWidget(
                   imagePath: 'asset/img.png',
                   logoPath: 'asset/img.png',
@@ -26,8 +27,10 @@ class ForgotPassword extends StatelessWidget {
                   subtitle: 'Đừng lo lắng, chúng tôi sẽ giúp bạn',
                 ),
                 SizedBox(height: 30),
+                // Thanh phan: Huong dan quen mat khau
                 Introduce(),
                 SizedBox(height: 30),
+                // Thanh phan: Form nhap email quen mat khau
                 ForgotPasswordForm(),
               ],
             ),
@@ -56,6 +59,7 @@ class Introduce extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
+                // Thanh phan: Tieu de huong dan
                 Row(
                   children: [
                     Icon(Icons.info_outline_rounded, color: Colors.indigo),
@@ -70,6 +74,7 @@ class Introduce extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 10),
+                // Thanh phan: Noi dung huong dan
                 Text(
                   'Nhập địa chỉ email đã đăng ký để nhận mã xác thực đặt lại mật khẩu.',
                 ),
@@ -149,6 +154,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          // Thanh phan: Email nhan ma reset
           SizedBox(
             width: 340,
             child: CustomInputField(
@@ -159,6 +165,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             ),
           ),
           const SizedBox(height: 20),
+          // Nut: Gui ma dat lai mat khau
           SizedBox(
             width: 340,
             child: ElevatedButton.icon(
@@ -184,6 +191,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             ),
           ),
           const SizedBox(height: 20),
+          // Nut: Quay lai dang nhap
           SizedBox(
             width: 190,
             child: TextButton.icon(
@@ -195,6 +203,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             ),
           ),
           const SizedBox(height: 10),
+          // Thanh phan: Lien he ho tro
           const Wrap(
             alignment: WrapAlignment.center,
             children: [

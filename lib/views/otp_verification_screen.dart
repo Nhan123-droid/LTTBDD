@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'reset_password_screen.dart';
-import 'copoment/custom_textfield.dart';
-import 'copoment/custom_buttom_widget.dart';
-import 'utils/form_validators.dart';
+import '../copoment/custom_textfield.dart';
+import '../copoment/custom_buttom_widget.dart';
+import '../utils/form_validators.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
   final String email;
@@ -42,6 +42,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Thanh phan: Tieu de man hinh xac thuc OTP
       appBar: AppBar(title: Text('Xác thực OTP')),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -50,12 +51,14 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              // Thanh phan: Huong dan nhap OTP
               Text(
                 'Nhập mã 6 số vừa được gửi tới email ${widget.email}',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16),
               ),
               SizedBox(height: 30),
+              // Thanh phan: Ma OTP
               CustomInputField(
                 controller: _otpController,
                 hintText: 'Mã OTP',
@@ -63,6 +66,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                 validator: FormValidators.otp,
               ),
               SizedBox(height: 30),
+              // Nut: Xac thuc OTP
               SizedBox(
                 width: double.infinity,
                 child: CustomElevatedButton(
